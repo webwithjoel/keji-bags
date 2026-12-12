@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+@theme {
+  --color-teal: #0A7089;
+  --color-teal-deep: #07566B;
+  --color-sky: #0099DD;
+  --color-mist: #E8F4F8;
+  --color-charcoal: #36393D;
+  --color-ink: #1F2327;
+  --font-display: "Playfair Display", serif;
+  --font-body: "Poppins", sans-serif;
+}
+
+:root { font-family: "Poppins", sans-serif; color: #36393D; background: #fff; }
+html { scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; }
+button, a, input { -webkit-tap-highlight-color: transparent; }
+button, a { outline-offset: 3px; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid #0099DD;
+}
