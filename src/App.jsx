@@ -6,6 +6,12 @@ import Footer from './components/layout/Footer.jsx'
 import FloatingWhatsApp from './components/layout/FloatingWhatsApp.jsx'
 import Hero from './components/sections/Hero.jsx'
 import StatStrip from './components/sections/StatStrip.jsx'
+import CategoryCards from './components/sections/CategoryCards.jsx'
+import DeliveryBanner from './components/sections/DeliveryBanner.jsx'
+import Featured from './components/sections/Featured.jsx'
+import Reviews from './components/sections/Reviews.jsx'
+import About from './components/sections/About.jsx'
+import NewsletterCTA from './components/sections/NewsletterCTA.jsx'
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -18,7 +24,12 @@ export default function App() {
       <main>
         <Hero />
         <StatStrip />
-        <div id="categories" className="h-16" />
+        <CategoryCards />
+        <DeliveryBanner />
+        <Featured />
+        <Reviews />
+        <About />
+        <NewsletterCTA />
       </main>
       <Footer />
       <FloatingWhatsApp />
