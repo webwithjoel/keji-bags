@@ -1,6 +1,5 @@
-import { createContext, useContext, useEffect, useState } from 'react'
-
-const CartContext = createContext(null)
+import { useEffect, useState } from 'react'
+import { CartContext } from './CartContextValue.js'
 const CART_KEY = 'keji-cart'
 const CHECKOUT_KEY = 'keji-checkout'
 
@@ -44,8 +43,3 @@ export function CartProvider({ children }) {
   )
 }
 
-export function useCart() {
-  const context = useContext(CartContext)
-  if (!context) throw new Error('useCart must be used within CartProvider')
-  return context
-}

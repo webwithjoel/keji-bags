@@ -1,4 +1,4 @@
-import { Instagram, MessageCircle } from 'lucide-react'
+import { Camera, MessageCircle } from 'lucide-react'
 import { business, pageCopy } from '../../data/content.js'
 
 export default function Footer() {
@@ -6,7 +6,7 @@ export default function Footer() {
     <footer className="bg-teal-deep text-white">
       <div className="mx-auto max-w-7xl px-5 py-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <img src="/images/logo-mark-light.png" alt="" className="h-14 w-14 rounded-full" />
+          <img src="/images/logo-mark-light.png" alt="" className="h-14 w-14 rounded-full" onError={(event) => { event.currentTarget.style.display = 'none' }} />
           <p className="mt-3 font-display text-xl">{business.logoName}</p>
         </div>
         <div>
@@ -16,7 +16,7 @@ export default function Footer() {
         <div>
           <h2 className="font-semibold">Connect</h2>
           <a href={business.whatsappUrl} className="mt-3 flex min-h-11 items-center gap-2 text-sm text-white/90"><MessageCircle size={18} /> {business.whatsapp}</a>
-          <a href={business.instagramUrl} className="flex min-h-11 items-center gap-2 text-sm text-white/90"><Instagram size={18} /> {business.instagram}</a>
+          <a href={business.instagramUrl} className="flex min-h-11 items-center gap-2 text-sm text-white/90"><Camera size={18} /> {business.instagram}</a>
         </div>
         <div>
           <h2 className="font-semibold">Quick links</h2>

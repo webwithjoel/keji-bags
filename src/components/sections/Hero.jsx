@@ -7,7 +7,7 @@ export default function Hero() {
       <div className="absolute inset-0 bg-gradient-to-r from-teal-deep/95 via-teal-deep/75 to-transparent" />
       <div className="relative mx-auto w-full max-w-7xl px-5 pb-12 sm:px-8 sm:pb-16">
         <div className="max-w-xl">
-          <img src="/images/logo-mark.png" alt="" className="mb-5 h-16 w-16 rounded-full" />
+          <img src="/images/logo-mark.png" alt="" className="mb-5 h-16 w-16 rounded-full" onError={(event) => { event.currentTarget.style.display = 'none' }} />
           <h1 className="font-display text-4xl sm:text-6xl leading-[1.05] text-white font-bold">{pageCopy.heroHeadline}</h1>
           <p className="mt-4 text-white/90 text-base sm:text-lg">{pageCopy.heroSub}</p>
           <div className="mt-7 flex flex-wrap gap-3">

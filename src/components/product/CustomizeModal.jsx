@@ -5,18 +5,13 @@ import { formatNaira, lineTotal } from '../../utils/pricing.js'
 export default function CustomizeModal({ product, open, onClose, onAdd }) {
   const dialogRef = useRef(null)
   const [size, setSize] = useState('')
-  const [colour, setColour] = useState('')
-  const [option, setOption] = useState('')
+  const [colour, setColour] = useState(product?.colours?.[0]?.name || '')
+  const [option, setOption] = useState(product?.options?.values?.length === 1 ? product.options.values[0].name : '')
   const [quantity, setQuantity] = useState(1)
   const [failed, setFailed] = useState(false)
 
   useEffect(() => {
     if (!open) return
-    setSize('')
-    setColour(product?.colours?.[0]?.name || '')
-    setOption(product?.options?.values?.length === 1 ? product.options.values[0].name : '')
-    setQuantity(1)
-    setFailed(false)
     const previous = document.activeElement
     document.body.style.overflow = 'hidden'
     const closeOnEscape = (event) => {

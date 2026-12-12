@@ -9,7 +9,7 @@ export default function Header({ onMenu, onCart, count = 0 }) {
           <Menu size={24} />
         </button>
         <a href="#" className="absolute left-1/2 -translate-x-1/2 flex items-center gap-2" aria-label={business.name}>
-          <img src="/images/logo-mark.png" alt="" className="h-10 w-10 rounded-full" />
+          <img src="/images/logo-mark.png" alt="" className="h-10 w-10 rounded-full" onError={(event) => { event.currentTarget.style.display = 'none' }} />
           <span className="hidden sm:block font-display text-lg font-bold text-charcoal">{business.logoName}</span>
         </a>
         <button onClick={onCart} className="relative h-11 w-11 grid place-items-center rounded-full hover:bg-mist" aria-label="Open cart">

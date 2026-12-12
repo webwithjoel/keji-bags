@@ -15,7 +15,8 @@ import NewsletterCTA from './components/sections/NewsletterCTA.jsx'
 import CustomizeModal from './components/product/CustomizeModal.jsx'
 import CategoryPanel from './components/product/CategoryPanel.jsx'
 import CartDrawer from './components/cart/CartDrawer.jsx'
-import { CartProvider, useCart } from './context/CartContext.jsx'
+import { CartProvider } from './context/CartContext.jsx'
+import { useCart } from './context/CartContextValue.js'
 
 function AppContent() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -45,6 +46,7 @@ function AppContent() {
       <Footer />
       {!cartOpen && !selectedProduct && <FloatingWhatsApp />}
       <CustomizeModal
+        key={selectedProduct?.id || 'closed'}
         product={selectedProduct}
         open={Boolean(selectedProduct)}
         onClose={closeCustomize}
@@ -56,7 +58,7 @@ function AppContent() {
         onClose={closeCategory}
         onCustomize={(product) => { setSelectedCategory(null); setSelectedProduct(product) }}
       />
-      <CartDrawer open={cartOpen} onClose={closeCart} />
+      <CartDrawer key={cartOpen ? 'cart-open' : 'cart-closed'} open={cartOpen} onClose={closeCart} />
     </div>
   )
 }

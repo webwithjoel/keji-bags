@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ImageOff, Minus, Plus, Trash2, X } from 'lucide-react'
-import { useCart } from '../../context/CartContext.jsx'
+import { useCart } from '../../context/CartContextValue.js'
 import { deliveryZones } from '../../data/prices.js'
 import promo from '../../data/promo.js'
 import { buildWhatsAppMessage, deliveryFee, formatNaira, lineTotal, subtotal, total } from '../../utils/pricing.js'
@@ -20,8 +20,6 @@ export default function CartDrawer({ open, onClose }) {
 
   useEffect(() => {
     if (!open) return
-    setStep('cart')
-    setThankYou(false)
     document.body.style.overflow = 'hidden'
     const closeOnEscape = (event) => { if (event.key === 'Escape') onClose() }
     document.addEventListener('keydown', closeOnEscape)
