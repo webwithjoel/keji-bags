@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import AnnouncementBar from './components/layout/AnnouncementBar.jsx'
 import Header from './components/layout/Header.jsx'
 import MenuDrawer from './components/layout/MenuDrawer.jsx'
@@ -12,27 +12,59 @@ import Featured from './components/sections/Featured.jsx'
 import Reviews from './components/sections/Reviews.jsx'
 import About from './components/sections/About.jsx'
 import NewsletterCTA from './components/sections/NewsletterCTA.jsx'
+import CustomizeModal from './components/product/CustomizeModal.jsx'
+import CategoryPanel from './components/product/CategoryPanel.jsx'
+import CartDrawer from './components/cart/CartDrawer.jsx'
+import { CartProvider, useCart } from './context/CartContext.jsx'
 
-export default function App() {
+function AppContent() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [selectedProduct, setSelectedProduct] = useState(null)
+  const [selectedCategory, setSelectedCategory] = useState(null)
+  const [cartOpen, setCartOpen] = useState(false)
+  const { cart, addItem } = useCart()
+  const closeCustomize = useCallback(() => setSelectedProduct(null), [])
+  const closeCategory = useCallback(() => setSelectedCategory(null), [])
+  const closeCart = useCallback(() => setCartOpen(false), [])
 
   return (
     <div className="min-h-screen overflow-x-hidden">
       <AnnouncementBar />
-      <Header onMenu={() => setMenuOpen(true)} onCart={() => {}} />
+      <Header onMenu={() => setMenuOpen(true)} onCart={() => setCartOpen(true)} count={cart.reduce((sum, item) => sum + item.quantity, 0)} />
       <MenuDrawer open={menuOpen} onClose={() => setMenuOpen(false)} />
       <main>
         <Hero />
         <StatStrip />
-        <CategoryCards />
+        <CategoryCards onCategory={setSelectedCategory} />
         <DeliveryBanner />
-        <Featured />
+        <Featured onCustomize={setSelectedProduct} />
         <Reviews />
         <About />
         <NewsletterCTA />
       </main>
       <Footer />
-      <FloatingWhatsApp />
+      {!cartOpen && !selectedProduct && <FloatingWhatsApp />}
+      <CustomizeModal
+        product={selectedProduct}
+        open={Boolean(selectedProduct)}
+        onClose={closeCustomize}
+        onAdd={(item) => { addItem(item); setSelectedProduct(null); setCartOpen(true) }}
+      />
+      <CategoryPanel
+        category={selectedCategory}
+        open={Boolean(selectedCategory)}
+        onClose={closeCategory}
+        onCustomize={(product) => { setSelectedCategory(null); setSelectedProduct(product) }}
+      />
+      <CartDrawer open={cartOpen} onClose={closeCart} />
     </div>
+  )
+}
+
+export default function App() {
+  return (
+    <CartProvider>
+      <AppContent />
+    </CartProvider>
   )
 }

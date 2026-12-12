@@ -1,7 +1,7 @@
 import { Menu, ShoppingBag } from 'lucide-react'
 import { business } from '../../data/content.js'
 
-export default function Header({ onMenu, onCart }) {
+export default function Header({ onMenu, onCart, count = 0 }) {
   return (
     <header className="sticky top-0 z-40 h-16 sm:h-[72px] bg-white/95 backdrop-blur border-b border-mist">
       <div className="mx-auto h-full max-w-7xl px-4 flex items-center justify-between">
@@ -14,7 +14,7 @@ export default function Header({ onMenu, onCart }) {
         </a>
         <button onClick={onCart} className="relative h-11 w-11 grid place-items-center rounded-full hover:bg-mist" aria-label="Open cart">
           <ShoppingBag size={23} />
-          <span className="absolute -top-0.5 right-0 h-5 min-w-5 px-1 rounded-full bg-sky text-white text-[10px] font-bold grid place-items-center">0</span>
+          {count > 0 && <span className="absolute -top-0.5 right-0 h-5 min-w-5 px-1 rounded-full bg-sky text-white text-[10px] font-bold grid place-items-center">{count}</span>}
         </button>
       </div>
     </header>
